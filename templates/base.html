@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "Training Cards" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="logo">訓練卡片</div>
+        <nav>
+            <a href="{{ url_for('index') }}">首頁</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main-area">
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

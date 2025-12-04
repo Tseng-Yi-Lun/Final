@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set title = "首頁" %}
+
+{% block content %}
+
+<h1 class="page-title">選擇一個訓練類別</h1>
+
+<div class="card-grid">
+    {% for cat in categories %}
+        <a class="category-card" href="{{ url_for('category_page', cat_id=cat.id) }}">
+            <div class="category-icon">
+                <!-- 簡單圖示：用首字當 icon -->
+                <span>{{ cat.name[0] }}</span>
+            </div>
+            <div class="category-name">{{ cat.name }}</div>
+        </a>
+    {% endfor %}
+
+    <!-- 新增卡片 -->
+    <button class="category-card add-card" id="addCategoryBtn" type="button">
+        <div class="category-icon plus">
+            +
+        </div>
+        <div class="category-name">新增</div>
+    </button>
+</div>
+
+<!-- 新增分類的彈出表單 -->
+<div id="addCategoryModal" class="modal-backdrop hidden">
+    <div class="modal">
+        <h2>新增訓練分類</h2>
+        <form action="{{ url_for('create_category') }}" method="POST">
+            <label>分類名稱
+                <input name="name" placeholder="例如：跳舞 / 讀書 / 排球" required>
+            </label>
+            <div class="modal-actions">
+                <button type="submit" class="btn primary">新增</button>
+                <button type="button" class="btn" id="cancelAddCategory">取消</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

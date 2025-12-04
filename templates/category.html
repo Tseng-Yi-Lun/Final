@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% set title = category.name %}
+
+{% block content %}
+
+<h1 class="page-title">{{ category.name }} 的訓練紀錄</h1>
+<a href="{{ url_for('index') }}" class="back-link">← 回首頁</a>
+
+<section class="records-section">
+    {% if records %}
+        {% for r in records %}
+            <div class="record-card">
+                <div class="record-header">
+                    <h3>{{ r.title }}</h3>
+                    <form class="inline-form"
+                          action="{{ url_for('delete_record', rec_id=r.id, cat_id=category.id) }}"
+                          method="POST"
+                          onsubmit="return confirm('確定刪除此訓練紀錄？');">
+                        <button type="submit" class="link-btn">刪除</button>
+                    </form>
+                </div>
+                <p class="record-meta">
+                    日期：{{ r.date or '未填寫' }}
+                    {% if r.duration_hours is not none %}
+                        ｜ 時數：{{ r.duration_hours }} 小時
+                    {% endif %}
+                </p>
+                {% if r.content %}
+                    <p class="record-content">{{ r.content }}</p>
+                {% endif %}
+
+                {% if r.notes %}
+                    <p class="record-subtitle">注意事項</p>
+                    <ul class="record-list">
+                        {% for item in (r.notes.replace('\n', ',')).split(',') if item.strip() %}
+                            <li>{{ item.strip() }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if r.resources %}
+                    <p class="record-subtitle">學習資源</p>
+                    <ul class="record-list">
+                        {% for res in r.resources.split(',') if res.strip() %}
+                            {% set parts = res.split('|') %}
+                            {% if parts|length == 2 %}
+                                <li><a href="{{ parts[1].strip() }}" target="_blank">{{ parts[0].strip() }}</a></li>
+                            {% else %}
+                                <li><a href="{{ res.strip() }}" target="_blank">{{ res.strip() }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="muted">目前還沒有訓練紀錄，可以從下方新增。</p>
+    {% endif %}
+</section>
+
+<section class="new-record-section">
+    <h2>新增訓練紀錄</h2>
+    <form action="{{ url_for('create_record', cat_id=category.id) }}" method="POST" class="new-record-form">
+        <label>標題
+            <input name="title" required>
+        </label>
+
+        <label>日期
+            <input type="date" name="date">
+        </label>
+
+        <label>訓練時數（小時）
+            <input type="number" step="0.1" name="duration">
+        </label>
+
+        <label>內容簡述
+            <textarea name="content" rows="3"></textarea>
+        </label>
+
+        <label>注意事項（可用逗號或換行分隔）
+            <textarea name="notes" rows="3" placeholder="例如：保持核心出力, 注意膝蓋"></textarea>
+        </label>
+
+        <label>學習資源（多筆以逗號分隔，單筆可用 標籤|URL）
+            <textarea name="resources" rows="2" placeholder="示範影片|https://..., 圖片|https://..."></textarea>
+        </label>
+
+        <button type="submit" class="btn primary">儲存紀錄</button>
+    </form>
+</section>
+
+{% endblock %}

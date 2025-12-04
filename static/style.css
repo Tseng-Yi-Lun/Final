@@ -1,0 +1,354 @@
+:root {
+    --bg-dark: #050609;
+    --card-bg: rgba(20, 22, 30, 0.88);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --text-main: #f5f5f5;
+    --text-muted: #9a9daa;
+    --line-soft: rgba(255, 255, 255, 0.06);
+    --accent: #f5f5f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+
+    /* 背景網格 */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ---------- 頂部 bar ---------- */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(24px);
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.8),
+        rgba(0, 0, 0, 0.6)
+    );
+    border-bottom: 1px solid var(--line-soft);
+}
+
+.topbar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.topbar a {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ---------- 主內容 ---------- */
+
+.main-area {
+    max-width: 980px;
+    margin: 24px auto 40px;
+    padding: 0 18px;
+}
+
+.page-title {
+    margin: 4px 0 18px 0;
+    font-size: 22px;
+}
+
+/* ---------- 首頁卡片 grid (index.html) ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 24px;
+    padding: 24px;
+    border-radius: 18px;
+    background: rgba(10, 12, 20, 0.7);
+    border: 1px solid var(--card-border);
+    box-shadow:
+        0 24px 40px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(26px);
+}
+
+.category-card {
+    border-radius: 16px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid var(--card-border);
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.7));
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+    transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+    color: var(--text-main);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.16), rgba(0, 0, 0, 0.8));
+}
+
+.category-card.add-card {
+    border-style: dashed;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+.category-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.category-icon.plus {
+    font-size: 40px;
+    font-weight: 700;
+}
+
+.category-name {
+    font-size: 15px;
+}
+
+/* ---------- Modal：新增分類 ---------- */
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40;
+}
+
+.modal-backdrop.hidden {
+    display: none;
+}
+
+.modal {
+    width: 320px;
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: rgba(10, 12, 20, 0.9);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(26px);
+}
+
+.modal h2 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+}
+
+.modal label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.modal input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--text-main);
+    font-size: 13px;
+}
+
+.modal-actions {
+    text-align: right;
+    margin-top: 8px;
+}
+
+/* 按鈕 */
+
+.btn {
+    border-radius: 999px;
+    padding: 7px 14px;
+    border: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 13px;
+    margin-left: 6px;
+}
+
+.btn.primary {
+    background: #f5f5f5;
+    color: #111;
+}
+
+/* ---------- Category page ---------- */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.records-section,
+.new-record-section {
+    margin-top: 18px;
+}
+
+/* 訓練紀錄卡片 */
+
+.record-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.record-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.record-header h3 {
+    margin: 0;
+    font-size: 15px;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.link-btn {
+    border: none;
+    background: none;
+    color: #f58a8a;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.record-meta {
+    margin: 4px 0 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.record-content {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+}
+
+.record-subtitle {
+    margin: 6px 0 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.record-list {
+    margin: 0 0 4px 18px;
+    padding: 0;
+    font-size: 12px;
+}
+
+/* 新增訓練區塊 */
+
+.new-record-section h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.new-record-form {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    padding: 16px 18px;
+    box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+.new-record-form label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.new-record-form input,
+.new-record-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--line-soft);
+    background: rgba(0, 0, 0, 0.75);
+    color: var(--text-main);
+    font-size: 13px;
+    margin-top: 4px;
+    resize: vertical;
+}
+
+/* 共用 primary 按鈕（表單送出） */
+
+.btn.primary,
+.new-record-form .btn.primary {
+    background: #f5f5f5;
+    color: #111;
+    border-color: transparent;
+}
+
+/* 其他文字 */
+
+.muted {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* RWD */
+
+@media (max-width: 768px) {
+    .main-area {
+        padding: 0 12px;
+    }
+
+    .card-grid {
+        padding: 16px;
+    }
+}
